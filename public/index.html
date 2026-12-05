@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Portal – Student Feedback Portal</title>
+  <meta name="description" content="Submit, browse, search and manage course feedback.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/portal.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+      <button class="nav-toggle hamburger btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="home.html">Home</a></li>
+          <li><a class="nav-link" href="index.html" aria-current="page">Feedback</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><button class="btn btn-secondary btn-sm" type="button" data-open-favorites aria-haspopup="dialog">♥ Favorites <span class="count-badge" data-favorite-count>0</span></button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">Feedback portal</span>
+        <h1 id="page-title">Share and browse course feedback</h1>
+        <p class="hero__lead">Rate a course, say what worked and what didn’t, and see what other students think.</p>
+        <div class="stats">
+          <div class="stat"><span class="stat__value" data-stat="total">—</span><span class="stat__label">Feedback submitted</span></div>
+          <div class="stat"><span class="stat__value" data-stat="average">—</span><span class="stat__label">Average rating (of 5)</span></div>
+          <div class="stat"><span class="stat__value" data-favorite-count>0</span><span class="stat__label">Your favorites</span></div>
+        </div>
+        <p class="stats-note" id="stats-error" role="status" hidden>Live statistics are unavailable right now.</p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#submit-feedback">Write feedback</a>
+          <a class="btn btn-secondary" href="#view-feedback">Browse feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="submit-feedback" class="section section--muted" aria-labelledby="submit-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="submit-title">Submit your feedback</h2>
+          <p>All fields are required. Your name is shown with your feedback.</p>
+        </div>
+        <form id="feedback-form" class="card form-card" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+          <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="fullName">Full name</label>
+            <input class="input" type="text" id="fullName" name="fullName" aria-describedby="fullName-error" maxlength="100" autocomplete="name" required>
+            <p class="field__error" id="fullName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="courseName">Course name</label>
+            <input class="input" type="text" id="courseName" name="courseName" aria-describedby="courseName-error" maxlength="150" autocomplete="off" required>
+            <p class="field__error" id="courseName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="instructorName">Instructor name</label>
+            <input class="input" type="text" id="instructorName" name="instructorName" aria-describedby="instructorName-error" maxlength="100" autocomplete="off" required>
+            <p class="field__error" id="instructorName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rating">Rating</label>
+            <select class="select" id="rating" name="rating" aria-describedby="rating-error" required><option value="">Choose a rating</option><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Poor</option></select>
+            <p class="field__error" id="rating-error"></p>
+          </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="feedback">Your feedback</label>
+            <textarea class="textarea" id="feedback" name="feedback" rows="5" maxlength="1000" required aria-describedby="feedback-hint feedback-error" placeholder="What worked well? What could be improved?"></textarea>
+            <div class="field__row">
+              <span class="field__hint" id="feedback-hint">Between 10 and 1,000 characters.</span>
+              <span class="field__hint" id="char-count">0/1000</span>
+            </div>
+            <p class="field__error" id="feedback-error"></p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="submit">Submit feedback</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-feedback" class="section" aria-labelledby="browse-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="browse-title">Browse feedback</h2>
+          <p>Feedback you submit from this browser can be edited or deleted later.</p>
+        </div>
+        <div class="toolbar" role="search">
+          <div class="field">
+            <label class="field__label" for="search-feedback">Search</label>
+            <input class="input" type="search" id="search-feedback" placeholder="Course, instructor, name or text" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field__label" for="rating-filter">Rating</label>
+            <select class="select" id="rating-filter">
+              <option value="">All ratings</option>
+              <option value="5">5 stars</option>
+              <option value="4">4 stars</option>
+              <option value="3">3 stars</option>
+              <option value="2">2 stars</option>
+              <option value="1">1 star</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="sort-feedback">Sort by</label>
+            <select class="select" id="sort-feedback">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="rating-high">Highest rating</option>
+              <option value="rating-low">Lowest rating</option>
+            </select>
+          </div>
+          <button id="show-favorites" class="btn btn-secondary" type="button" aria-pressed="false">♥ Favorites only</button>
+        </div>
+        <p id="results-summary" class="results-summary" aria-live="polite"></p>
+        <div id="feedback-list" class="feedback-list"></div>
+        <nav id="pager" class="pager" aria-label="Feedback pages" hidden>
+          <button id="page-prev" class="btn btn-secondary btn-sm" type="button">Previous</button>
+          <span id="page-info" class="pager__info"></span>
+          <button id="page-next" class="btn btn-secondary btn-sm" type="button">Next</button>
+        </nav>
+      </div>
+    </section>
+
+    <dialog id="edit-modal" class="dialog" aria-labelledby="edit-title">
+      <form id="edit-form" class="dialog__panel" novalidate>
+        <div class="dialog__header">
+          <h2 id="edit-title" class="dialog__title">Edit feedback</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </div>
+        <div class="form-alert" role="alert" hidden></div>
+          <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="edit-fullName">Full name</label>
+            <input class="input" type="text" id="edit-fullName" name="fullName" aria-describedby="edit-fullName-error" maxlength="100" autocomplete="name" required>
+            <p class="field__error" id="edit-fullName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="edit-courseName">Course name</label>
+            <input class="input" type="text" id="edit-courseName" name="courseName" aria-describedby="edit-courseName-error" maxlength="150" autocomplete="off" required>
+            <p class="field__error" id="edit-courseName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="edit-instructorName">Instructor name</label>
+            <input class="input" type="text" id="edit-instructorName" name="instructorName" aria-describedby="edit-instructorName-error" maxlength="100" autocomplete="off" required>
+            <p class="field__error" id="edit-instructorName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="edit-rating">Rating</label>
+            <select class="select" id="edit-rating" name="rating" aria-describedby="edit-rating-error" required><option value="">Choose a rating</option><option value="5">5 – Excellent</option><option value="4">4 – Very good</option><option value="3">3 – Good</option><option value="2">2 – Fair</option><option value="1">1 – Poor</option></select>
+            <p class="field__error" id="edit-rating-error"></p>
+          </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="edit-feedback">Your feedback</label>
+            <textarea class="textarea" id="edit-feedback" name="feedback" rows="5" maxlength="1000" required aria-describedby="edit-feedback-hint edit-feedback-error" placeholder="What worked well? What could be improved?"></textarea>
+            <div class="field__row">
+              <span class="field__hint" id="edit-feedback-hint">Between 10 and 1,000 characters.</span>
+              <span class="field__hint" id="edit-char-count">0/1000</span>
+            </div>
+            <p class="field__error" id="edit-feedback-error"></p>
+          </div>
+        <div class="dialog__actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="favorites-dialog" class="dialog" aria-labelledby="favorites-title">
+      <div class="dialog__panel">
+        <div class="dialog__header">
+          <h2 id="favorites-title" class="dialog__title">Your favorites</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </div>
+        <p class="dialog__text">Favorites are saved in this browser only.</p>
+        <div id="favorites-list" class="feedback-list"></div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+          <p class="footer-about">A place for students to share honest, constructive feedback on their courses.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Feedback</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Portal</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#submit-feedback">Write feedback</a></li>
+            <li><a href="index.html#view-feedback">Browse feedback</a></li>
+            <li><button class="btn-link" type="button" data-open-favorites aria-haspopup="dialog">Your favorites</button></li>
+            <li><a href="admin.html">Admin sign-in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Student Feedback Portal</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

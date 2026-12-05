@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About – Student Feedback Portal</title>
+  <meta name="description" content="Why the Student Feedback Portal exists and how it protects your feedback.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/stats.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+      <button class="nav-toggle hamburger btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="home.html">Home</a></li>
+          <li><a class="nav-link" href="index.html">Feedback</a></li>
+          <li><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero__inner">
+        <span class="eyebrow">About</span>
+        <h1 id="page-title">Why this portal exists</h1>
+        <p class="hero__lead">Students know what works in a course, but that knowledge rarely reaches the next class or the instructor. This portal gives it a home.</p>
+      </div>
+    </section>
+
+    <section class="section section--muted" aria-label="Mission and vision">
+      <div class="container">
+        <div class="grid grid--2">
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+            <h2>Our mission</h2>
+            <p>Make it easy for every student to give honest, constructive feedback on their courses, and easy for others to find it.</p>
+          </div>
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span>
+            <h2>Our vision</h2>
+            <p>Courses that improve each term because student feedback is heard, read and acted on.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="story-title">Our story</h2>
+        </div>
+        <div class="prose">
+          <p>Student Feedback Portal began as a web technologies course project: a static site that kept feedback in the browser. It has since grown into a full-stack application with a vanilla JavaScript frontend, a Node.js and Express API and a PostgreSQL database, so feedback is shared by everyone who uses it.</p>
+          <p>The goal hasn’t changed: a simple, fast, accessible way to say what you thought of a course.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="values-title">What we value</h2>
+        </div>
+        <div class="grid grid--3">
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></span>
+            <h3>Student-centred</h3>
+            <p>Every feature starts from what a student needs to give or find useful feedback.</p>
+          </div>
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <h3>Transparent</h3>
+            <p>Statistics come from real submissions. Nothing on this site is invented to look good.</p>
+          </div>
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+            <h3>Constructive</h3>
+            <p>Ratings plus written comments, so feedback says what to keep and what to change.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analytics" class="section" aria-labelledby="analytics-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="analytics-title">The portal at a glance</h2>
+          <p>Live numbers, calculated from submitted feedback.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat__value" data-stat="total">—</span><span class="stat__label">Feedback submitted</span></div>
+          <div class="stat"><span class="stat__value" data-stat="average">—</span><span class="stat__label">Average rating (of 5)</span></div>
+        </div>
+        <p class="stats-note" id="stats-error" role="status" hidden>Live statistics are unavailable right now.</p>
+      </div>
+    </section>
+
+    <section id="security" class="section section--muted" aria-labelledby="security-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="security-title">Privacy and security</h2>
+          <p>How your feedback is protected.</p>
+        </div>
+        <div class="grid grid--3">
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <h3>No student accounts</h3>
+            <p>When you submit feedback, the server returns a private edit key that only your browser keeps. Only that key, or the administrator, can change or delete it.</p>
+          </div>
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3>Checked twice</h3>
+            <p>Every form is validated in your browser for quick hints and again on the server, which has the final say.</p>
+          </div>
+          <div class="card">
+            <span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+            <h3>Safe to display</h3>
+            <p>Everything people type is shown as plain text, so it can’t inject code into the page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta">
+          <h2 id="cta-title">Have something to say?</h2>
+          <p>Share feedback on a course, or get in touch with the people who run the portal.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-lg" href="index.html#submit-feedback">Write feedback</a>
+            <a class="btn btn-secondary btn-lg" href="contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+          <p class="footer-about">A place for students to share honest, constructive feedback on their courses.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Feedback</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Portal</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#submit-feedback">Write feedback</a></li>
+            <li><a href="index.html#view-feedback">Browse feedback</a></li>
+            <li><a href="admin.html">Admin sign-in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Student Feedback Portal</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

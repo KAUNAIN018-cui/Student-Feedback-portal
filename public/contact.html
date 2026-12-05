@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Student Feedback Portal</title>
+  <meta name="description" content="Contact the Student Feedback Portal team and read the FAQ.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/contact.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+      <button class="nav-toggle hamburger btn btn-ghost btn-sm" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="home.html">Home</a></li>
+          <li><a class="nav-link" href="index.html">Feedback</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero" aria-labelledby="page-title">
+      <div class="container hero__inner">
+        <span class="eyebrow">Contact</span>
+        <h1 id="page-title">Get in touch</h1>
+        <p class="hero__lead">Questions, suggestions or a problem with the site? Send us a message and the portal administrators will read it.</p>
+      </div>
+    </section>
+
+    <section class="section section--muted" aria-labelledby="form-title">
+      <div class="container split">
+        <div>
+          <h2 id="form-title">Send a message</h2>
+          <ul class="info-list">
+            <li><h3>Who reads it</h3><p>Messages go to the portal administrators.</p></li>
+            <li><h3>Reporting feedback</h3><p>To ask for feedback to be removed, choose “Other” and tell us the course and date.</p></li>
+            <li><h3>Your details</h3><p>We only use your email to reply. The newsletter is opt-in.</p></li>
+          </ul>
+        </div>
+        <form id="contact-form" class="card" novalidate>
+          <div id="contact-alert-container" class="form-success" role="status" aria-live="polite"></div>
+          <div class="form-alert" role="alert" hidden></div>
+          <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="firstName">First name</label>
+            <input class="input" type="text" id="firstName" name="firstName" aria-describedby="firstName-error" maxlength="100" autocomplete="given-name" required>
+            <p class="field__error" id="firstName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="lastName">Last name</label>
+            <input class="input" type="text" id="lastName" name="lastName" aria-describedby="lastName-error" maxlength="100" autocomplete="family-name" required>
+            <p class="field__error" id="lastName-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">Email</label>
+            <input class="input" type="email" id="email" name="email" aria-describedby="email-error" maxlength="254" autocomplete="email" required>
+            <p class="field__error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="phone">Phone <span class="field__optional">(optional)</span></label>
+            <input class="input" type="tel" id="phone" name="phone" aria-describedby="phone-error" maxlength="30" autocomplete="tel">
+            <p class="field__error" id="phone-error"></p>
+          </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="subject">Subject</label>
+            <select class="select" id="subject" name="subject" aria-describedby="subject-error" required><option value="">Choose a subject</option><option value="general">General inquiry</option><option value="support">Technical support</option><option value="feedback">Platform feedback</option><option value="partnership">Partnership</option><option value="bug">Bug report</option><option value="feature">Feature request</option><option value="other">Other</option></select>
+            <p class="field__error" id="subject-error"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" rows="6" maxlength="1000" required aria-describedby="message-hint message-error" placeholder="How can we help?"></textarea>
+            <div class="field__row">
+              <span class="field__hint" id="message-hint">Between 10 and 1,000 characters.</span>
+              <span class="field__hint" id="message-char-count">0/1000</span>
+            </div>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <label class="checkbox"><input type="checkbox" id="newsletter" name="newsletter"> Send me occasional updates about the portal</label>
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg" type="submit">Send message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details name="faq">
+            <summary>How do I submit feedback?</summary>
+            <p>Open the Feedback page, fill in the course, instructor, rating and your comments, and select “Submit feedback”. It appears in the list straight away.</p>
+          </details>
+          <details name="faq">
+            <summary>Can I edit or delete my feedback?</summary>
+            <p>Yes, from the same browser you used to submit it. Your browser keeps a private edit key for each submission; if you clear your browser data or switch devices, contact us and an administrator can remove it for you.</p>
+          </details>
+          <details name="faq">
+            <summary>What are favorites?</summary>
+            <p>Select “Favorite” on any feedback to keep it in your favorites list. Favorites are stored in your browser only and are never sent to the server.</p>
+          </details>
+          <details name="faq">
+            <summary>Is my feedback anonymous?</summary>
+            <p>Not fully: the name you enter is shown with your feedback. You don’t need an account, and no email address is collected when you submit feedback.</p>
+          </details>
+          <details name="faq">
+            <summary>How do I report a problem?</summary>
+            <p>Use the form on this page and choose “Bug report” or “Technical support” as the subject. Include the page and what you expected to happen.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="home.html"><span class="brand__mark" aria-hidden="true">SF</span>Student Feedback Portal</a>
+          <p class="footer-about">A place for students to share honest, constructive feedback on their courses.</p>
+        </div>
+        <nav aria-label="Footer">
+          <h2>Pages</h2>
+          <ul class="footer-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="index.html">Feedback</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Portal</h2>
+          <ul class="footer-links">
+            <li><a href="index.html#submit-feedback">Write feedback</a></li>
+            <li><a href="index.html#view-feedback">Browse feedback</a></li>
+            <li><a href="admin.html">Admin sign-in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Student Feedback Portal</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
