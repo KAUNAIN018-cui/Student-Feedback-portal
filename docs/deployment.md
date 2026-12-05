@@ -44,6 +44,17 @@ node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 10))" "your-a
    `PORT` is set by Render automatically.
 4. **Apply**. The build runs `npm ci && npm run migrate`, then starts `npm start`. Render marks the service live once `GET /api/health` answers.
 
+## 3b. Or deploy on Vercel
+
+`vercel.json` serves `public/` from Vercel's CDN (with the same security headers Helmet sends) and routes `/api/*` to `api/index.js`, which runs the same Express app as a serverless function.
+
+1. Run the migrations once against the production database: put the Supabase session pooler URI in `.env` as `DATABASE_URL`, then `npm run migrate`. The function does not migrate on its own.
+2. In <https://vercel.com/new>, import the GitHub repository. Leave the framework preset as **Other**; `vercel.json` sets the rest.
+3. In **Settings → Environment Variables** (Production), add the same five variables as in the Render table, plus `NODE_ENV=production`. `CORS_ORIGIN` is the Vercel URL, e.g. `https://student-feedback-portal.vercel.app`.
+4. Redeploy so the function picks up the variables. Every push to `main` redeploys.
+
+Rate limits are kept in memory per function instance, so on Vercel they are looser than on a single Render server.
+
 ## 4. Verify
 
 ```powershell

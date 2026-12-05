@@ -198,7 +198,7 @@ The e2e run starts the app through `e2e/start-server.js`, which turns rate limit
 
 ## Deployment
 
-Production runs on **Render** (one web service, `render.yaml`) with a **Supabase** PostgreSQL database. Step-by-step guide: [docs/deployment.md](docs/deployment.md).
+The app deploys to **Vercel** (`vercel.json`: static pages on the CDN, the Express API as a serverless function in `api/index.js`) or to **Render** (one web service, `render.yaml`), with a **Supabase** PostgreSQL database. Step-by-step guide for both: [docs/deployment.md](docs/deployment.md).
 
 ## Future work
 
