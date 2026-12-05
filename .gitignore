@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets (keep the template)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Course report (contains personal info, kept out of the repo)
+kaunain web project.docx
